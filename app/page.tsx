@@ -5,10 +5,13 @@ import { useEffect, useState } from "react";
 import { Zap, Trash2 } from "lucide-react";
 
 import type { Workload } from "@/lib/types";
+import { calculateCurrentTotal } from "@/lib/cost-engine";
 
 import WorkloadForm from "@/components/WorkloadForm";
 import WorkloadList from "@/components/WorkloadList";
+import CostSummary from "@/components/CostSummary";
 
+import { MODEL_PRICING } from "@/data/model-pricing";
 import {
   loadWorkloads,
   saveWorkloads,
@@ -19,6 +22,10 @@ export default function Home() {
 
   const [workloads, setWorkloads] = useState<Workload[]>([]);
   const [hydrated, setHydrated] = useState(false);
+  const costResult = calculateCurrentTotal(
+  workloads,
+  MODEL_PRICING
+);
 
   // Load saved data when the page first opens.
   useEffect(() => {
@@ -66,6 +73,7 @@ export default function Home() {
       </main>
     );
   }
+  
 
   return (
     <main className="min-h-screen bg-slate-50">
@@ -141,22 +149,12 @@ export default function Home() {
 
           <div className="rounded-xl border border-teal-100 bg-teal-50 p-5">
 
-            <h3 className="font-bold text-teal-900">
-              Next step
-            </h3>
-
-            <p className="mt-2 text-sm leading-6 text-teal-800">
-              Once your workloads are configured, the next
-              stage will analyze your usage and calculate
-              potential cost optimizations.
-            </p>
-
-            <p className="mt-2 text-xs text-teal-700">
-              Cost calculations will be implemented in the next development phase.
-            </p>
-
+            <CostSummary
+              totalCost={costResult.totalCost}
+              matchedWorkloads={costResult.breakdown.length}
+              unmatchedWorkloads={costResult.unmatchedWorkloads.length}
+            />
           </div>
-
         </div>
 
       </section>
