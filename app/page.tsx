@@ -17,6 +17,8 @@ import {
   saveWorkloads,
   clearWorkloads
 } from "@/lib/storage";
+import ModelRecommendationCard from "@/components/ModelRecommendationCard";
+import { generateRecommendation } from "@/lib/recommendation-engine";
 
 export default function Home() {
 
@@ -155,6 +157,19 @@ export default function Home() {
               unmatchedWorkloads={costResult.unmatchedWorkloads.length}
             />
           </div>
+          {workloads.map((workload) => {
+          const recommendation = generateRecommendation(
+            workload,
+            MODEL_PRICING
+          );
+          return (
+            <ModelRecommendationCard
+              key={workload.id}
+              recommendation={recommendation}
+            />
+          );
+        })}
+          
         </div>
 
       </section>

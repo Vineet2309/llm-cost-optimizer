@@ -77,3 +77,28 @@ Total monthly cost:
 
 ### Outcome
 The deterministic current-cost calculation logic has been implemented. Automated test completion and final verification remain pending.
+
+## Day 3 — 2026-12-23
+
+**Hours worked:** 3
+
+**Shipped today:**
+- Implemented task-specific model quality metadata.
+- Created a model selector based on quality requirements.
+- Implemented alternative model cost comparison.
+- Added a recommendation engine to identify cheaper eligible models.
+- Added recommendation cards to the frontend.
+- Added automated tests for model selection and savings calculations.
+- Started documenting model quality tiers and evidence.
+
+**Learned:**
+- Model pricing and model quality are two different things.
+- A cheaper model is not automatically a suitable replacement.
+- Model recommendations should be deterministic and supported by benchmark or provider evidence.
+
+**Stuck on:**
+- importing in the calculateWorkloadCost function and try to understande more about tests
+
+**Tomorrow:**
+- Implement prompt caching cost calculations using provider-specific cache pricing.
+- Start the next cost optimization lever.

@@ -25,13 +25,15 @@ const workload: Workload = {
 
 // Sample pricing
 const pricing: ModelPricing = {
-  provider: "OpenAI",
-  model: "GPT-5.4",
-  inputPricePerMillion: 2.5,
-  outputPricePerMillion: 15,
-  currency: "USD",
-  sourceUrl: "https://developers.openai.com/api/docs/pricing",
-  lastVerified: "2026-12-22",
+    provider: "OpenAI",
+    model: "GPT-5.4",
+    inputPricePerMillion: 2.5,
+    outputPricePerMillion: 15,
+    currency: "USD",
+    sourceUrl: "https://developers.openai.com/api/docs/pricing",
+    lastVerified: "2026-12-22",
+    status: "active",
+    tier: "small"
 };
 
 describe("calculateWorkloadCost", () => {
